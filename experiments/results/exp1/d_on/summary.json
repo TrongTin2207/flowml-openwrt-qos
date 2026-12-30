@@ -1,0 +1,127 @@
+{
+ "name": "d_on",
+ "mode": "on",
+ "load": "12+2",
+ "seconds": 119.8,
+ "q10": {
+  "rtt_p50": 1.494,
+  "rtt_p95": 4.98,
+  "loss_pct": 0.0,
+  "mbit": 0.02,
+  "dropped": 0
+ },
+ "q20": {
+  "rtt_p50": 1.365,
+  "rtt_p95": 4.129,
+  "loss_pct": 0.0,
+  "mbit": 0.01,
+  "dropped": 0
+ },
+ "q30": {
+  "rtt_p50": 1.354,
+  "rtt_p95": 3.63,
+  "loss_pct": 0.0,
+  "mbit": 0.16,
+  "dropped": 0
+ },
+ "q40": {
+  "rtt_p50": 26.038,
+  "rtt_p95": 37.594,
+  "loss_pct": 19.3,
+  "mbit": 19.7,
+  "dropped": 50812
+ },
+ "cpu_busy_pct": 3.4,
+ "labels": {
+  "Game": {
+   "down_mbit": 0.01,
+   "up_mbit": 0.0,
+   "flows": 1
+  },
+  "Other": {
+   "down_mbit": 23.17,
+   "up_mbit": 0.94,
+   "flows": 92
+  },
+  "RTVideo": {
+   "down_mbit": 0.0,
+   "up_mbit": 0.0,
+   "flows": 0
+  },
+  "VStream": {
+   "down_mbit": 0.14,
+   "up_mbit": 0.0,
+   "flows": 1
+  },
+  "none": {
+   "down_mbit": 0.05,
+   "up_mbit": 0.03,
+   "flows": 0
+  }
+ },
+ "top_flows": [
+  {
+   "mbit": 2.77,
+   "label": "Other",
+   "src": "192.168.1.50:47230",
+   "dst": "141.95.207.211:443"
+  },
+  {
+   "mbit": 2.76,
+   "label": "Other",
+   "src": "192.168.1.50:47246",
+   "dst": "141.95.207.211:443"
+  },
+  {
+   "mbit": 2.62,
+   "label": "Other",
+   "src": "192.168.1.50:41922",
+   "dst": "162.159.140.220:443"
+  },
+  {
+   "mbit": 2.54,
+   "label": "Other",
+   "src": "192.168.1.50:50766",
+   "dst": "132.147.107.5:443"
+  },
+  {
+   "mbit": 2.38,
+   "label": "Other",
+   "src": "192.168.1.50:49334",
+   "dst": "172.66.0.218:443"
+  },
+  {
+   "mbit": 2.33,
+   "label": "Other",
+   "src": "192.168.1.50:47254",
+   "dst": "141.95.207.211:443"
+  },
+  {
+   "mbit": 1.9,
+   "label": "Other",
+   "src": "192.168.1.50:47264",
+   "dst": "141.95.207.211:443"
+  },
+  {
+   "mbit": 1.45,
+   "label": "Other",
+   "src": "192.168.1.50:37574",
+   "dst": "141.95.207.211:443"
+  }
+ ],
+ "video": {
+  "loads": 3,
+  "never_started": 0,
+  "start_p50_s": 10.119999885559082,
+  "start_max_s": 14.200000047683716,
+  "stall_s": 2.0,
+  "watched_s": 88.0,
+  "buffer_p50_s": 10.49,
+  "resolution": {
+   "0p": 2,
+   "360p": 34,
+   "480p": 29,
+   "608p": 34
+  }
+ }
+}

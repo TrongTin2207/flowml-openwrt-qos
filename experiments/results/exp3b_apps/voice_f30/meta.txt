@@ -1,0 +1,2 @@
+name=voice_f30 fps=30 conf=230 dur=180 gen=inet bytes=24000 procs=1 genprog=c app=voice
+clock_server=1798108148.533268163 clock_board=1798108148 clock_pi=1798108149.502249037

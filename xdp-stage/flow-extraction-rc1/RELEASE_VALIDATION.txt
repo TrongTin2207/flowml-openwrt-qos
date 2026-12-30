@@ -1,0 +1,8 @@
+Flow Extraction Final RC1 — packaging validation, 2026-10-23
+Host GCC tests: PASS (make -B host test)
+Contract, duration, direction CIDR, GC policies, CSV replay/conflict tests: PASS locally
+Static XDP C syntax with Linux stubs: PASS locally
+BPF target cross compilation: NOT VERIFIED here (no BPF codegen in packaging compiler)
+Raspberry Pi kernel verifier and veth test: PENDING (must execute on user's Pi)
+OpenWrt board kernel/libc compatibility and traffic: PENDING
+No production readiness claim.

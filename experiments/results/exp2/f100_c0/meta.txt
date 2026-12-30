@@ -1,0 +1,2 @@
+name=f100_c0 fps=100 conf=0 dur=40
+clock_server=1797654583.293712435 clock_board=1797654583 clock_pi=1797654585.115766093

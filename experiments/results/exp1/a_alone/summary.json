@@ -1,0 +1,119 @@
+{
+ "name": "a_alone",
+ "mode": "on",
+ "load": "0+0",
+ "seconds": 119.8,
+ "q10": {
+  "rtt_p50": 0.886,
+  "rtt_p95": 5.153,
+  "loss_pct": 0.0,
+  "mbit": 0.02,
+  "dropped": 0
+ },
+ "q20": {
+  "rtt_p50": 0.741,
+  "rtt_p95": 4.907,
+  "loss_pct": 0.0,
+  "mbit": 0.01,
+  "dropped": 0
+ },
+ "q30": {
+  "rtt_p50": 0.703,
+  "rtt_p95": 13.195,
+  "loss_pct": 0.2,
+  "mbit": 2.57,
+  "dropped": 255
+ },
+ "q40": {
+  "rtt_p50": 0.67,
+  "rtt_p95": 5.035,
+  "loss_pct": 0.5,
+  "mbit": 0.93,
+  "dropped": 1202
+ },
+ "cpu_busy_pct": 2.4,
+ "labels": {
+  "Game": {
+   "down_mbit": 0.01,
+   "up_mbit": 0.01,
+   "flows": 1
+  },
+  "Other": {
+   "down_mbit": 2.26,
+   "up_mbit": 0.08,
+   "flows": 17
+  },
+  "VStream": {
+   "down_mbit": 2.72,
+   "up_mbit": 0.05,
+   "flows": 4
+  },
+  "none": {
+   "down_mbit": 0.03,
+   "up_mbit": 0.02,
+   "flows": 0
+  }
+ },
+ "top_flows": [
+  {
+   "mbit": 0.96,
+   "label": "VStream",
+   "src": "192.168.1.50:41990",
+   "dst": "113.171.206.141:443"
+  },
+  {
+   "mbit": 0.77,
+   "label": "VStream",
+   "src": "192.168.1.50:57863",
+   "dst": "113.171.206.144:443"
+  },
+  {
+   "mbit": 0.64,
+   "label": "VStream",
+   "src": "192.168.1.50:50857",
+   "dst": "113.171.240.211:443"
+  },
+  {
+   "mbit": 0.64,
+   "label": "Other",
+   "src": "192.168.1.222:38875",
+   "dst": "14.238.118.242:443"
+  },
+  {
+   "mbit": 0.44,
+   "label": "Other",
+   "src": "192.168.1.50:53208",
+   "dst": "142.251.152.4:443"
+  },
+  {
+   "mbit": 0.4,
+   "label": "VStream",
+   "src": "192.168.1.50:36881",
+   "dst": "113.171.206.141:443"
+  },
+  {
+   "mbit": 0.15,
+   "label": "Other",
+   "src": "192.168.1.222:8567",
+   "dst": "118.70.205.20:8846"
+  },
+  {
+   "mbit": 0.15,
+   "label": "Other",
+   "src": "192.168.1.222:8567",
+   "dst": "118.70.205.20:8841"
+  }
+ ],
+ "video": {
+  "loads": 3,
+  "never_started": 0,
+  "start_p50_s": 4.129999876022339,
+  "start_max_s": 5.31000018119812,
+  "stall_s": 0,
+  "watched_s": 106.5,
+  "buffer_p50_s": 23.79,
+  "resolution": {
+   "720p": 100
+  }
+ }
+}

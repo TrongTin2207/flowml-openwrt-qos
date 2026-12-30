@@ -1,0 +1,2 @@
+name=f30_c128 fps=30 conf=128 dur=40
+clock_server=1797654024.730778321 clock_board=1797654024 clock_pi=1797654026.098458156

@@ -1,0 +1,2 @@
+name=f10_c256 fps=10 conf=256 dur=40
+clock_server=1797653748.028625662 clock_board=1797653748 clock_pi=1797653749.737039122

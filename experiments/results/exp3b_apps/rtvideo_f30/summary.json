@@ -1,0 +1,57 @@
+{
+ "name": "rtvideo_f30",
+ "fps": 30.0,
+ "conf": 230,
+ "complete": 5400,
+ "flows": 5308,
+ "labelled_pct": 100.0,
+ "kernel_pct": 0.0,
+ "src": {
+  "user": 5305,
+  "timeout": 3
+ },
+ "label_ms": [
+  202,
+  432
+ ],
+ "decide_us": [
+  1753,
+  3906,
+  26963
+ ],
+ "user_us": [
+  1630,
+  26814
+ ],
+ "first_right_pct": 99.92464204973625,
+ "first_right_kernel_pct": null,
+ "first_right_user_pct": 99.92459943449576,
+ "right_ms": [
+  202,
+  433
+ ],
+ "ever_right_pct": 99.94348153730219,
+ "by_label_first_right": {
+  "Other": "5304/5308"
+ },
+ "cpu": {
+  "busy": 7.249101465302737,
+  "usr": 1.7500691180536356,
+  "sys": 1.6712745369090407,
+  "softirq": 3.827757810340061
+ },
+ "cpu_idle_before": 1.36327185244587,
+ "daemon_pct": 6.926549934705773,
+ "counters": {
+  "infer": 5416,
+  "fallback_req": 5405,
+  "fallback_ok": 5402,
+  "fallback_timeout": 3,
+  "fallback_overflow": 0,
+  "event_drop": 0,
+  "relabel": 7,
+  "pkts_captured": 173704
+ },
+ "daemon_decision_us": 1504,
+ "daemon_rss_kb": 2944
+}

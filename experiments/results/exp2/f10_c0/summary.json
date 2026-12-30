@@ -1,0 +1,59 @@
+{
+ "name": "f10_c0",
+ "fps": 10.0,
+ "conf": 0,
+ "flows": 400,
+ "labelled_pct": 100.0,
+ "kernel_pct": 100.0,
+ "src": {
+  "kernel": 400
+ },
+ "label_ms": [
+  321,
+  2425
+ ],
+ "decide_us": [
+  88,
+  254,
+  505
+ ],
+ "user_us": [
+  null,
+  null
+ ],
+ "first_right_pct": 78.25,
+ "first_right_kernel_pct": 78.25,
+ "first_right_user_pct": null,
+ "right_ms": [
+  357,
+  2315
+ ],
+ "ever_right_pct": 78.75,
+ "by_label_first_right": {
+  "Game": "24/26",
+  "Other": "109/119",
+  "RTVideo": "51/65",
+  "VStream": "68/111",
+  "Voice": "61/79"
+ },
+ "cpu": {
+  "busy": 3.5212957408518295,
+  "usr": 0.5038992201559688,
+  "sys": 1.271745650869826,
+  "softirq": 1.745650869826035
+ },
+ "cpu_idle_before": 2.24,
+ "daemon_pct": 0.9060562696269682,
+ "counters": {
+  "infer": 450,
+  "fallback_req": 10,
+  "fallback_ok": 10,
+  "fallback_timeout": 0,
+  "fallback_overflow": 0,
+  "event_drop": 0,
+  "relabel": 37,
+  "pkts_captured": 14791
+ },
+ "daemon_decision_us": 1051,
+ "daemon_rss_kb": 2304
+}

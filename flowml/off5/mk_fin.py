@@ -1,0 +1,7 @@
+import json, random
+random.seed(9); B = "/home/user/vnpt/experiments/board_classifier/scenarios/"; d = {x["id"] for x in json.load(open(B + "demo5.json"))}; T = [x for x in json.load(open(B + "test5.json")) if x["id"] not in d and x.get("urls")]
+v = [x for x in T if any(k in x["id"] for k in ("_ff_", "yt", "tt", "vtv", "alj", "vim", "short"))]; w = [x for x in T if "_w_" in x["id"]]; random.shuffle(v); random.shuffle(w); out = []
+DL = [["https://download-installer.cdn.mozilla.net/pub/thunderbird/releases/115.0/win64/en-US/Thunderbird%20Setup%20115.0.exe", 60, "2M"], ["https://download.freebsd.org/releases/amd64/amd64/ISO-IMAGES/14.1/FreeBSD-14.1-RELEASE-amd64-disc1.iso", 60, None], ["https://mirror.rackspace.com/archlinux/iso/latest/archlinux-x86_64.iso", 60, None], ["https://download.opensuse.org/tumbleweed/iso/openSUSE-Tumbleweed-NET-x86_64-Current.iso", 60, None], ["https://ftp.nluug.nl/pub/graphics/blender/release/Blender4.2/blender-4.2.0-linux-x64.tar.xz", 60, "4M"], ["https://dl.rockylinux.org/pub/rocky/9/isos/x86_64/Rocky-9-latest-x86_64-minimal.iso", 60, None]]
+for i, x in enumerate(v[:9] + w[:3]): x = dict(x); x["secs"] = min(x["secs"], 40); x["curl"] = []; out.append(x)
+for i in range(0, 6, 2): out.insert(i * 2 + 1, {"id": f"fd{i}", "split": "t", "urls": [], "secs": 1, "env": {}, "curl": DL[i:i + 2]})
+json.dump(out, open("data/fin.json", "w")); print([x["id"] for x in out])

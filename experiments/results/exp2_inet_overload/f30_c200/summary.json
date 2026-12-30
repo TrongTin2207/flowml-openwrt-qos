@@ -1,0 +1,57 @@
+{
+ "name": "f30_c200",
+ "fps": 30.0,
+ "conf": 200,
+ "complete": 1197,
+ "flows": 1153,
+ "labelled_pct": 99.91326973113617,
+ "kernel_pct": 99.82638888888889,
+ "src": {
+  "kernel": 1150,
+  "user": 2
+ },
+ "label_ms": [
+  329,
+  1415
+ ],
+ "decide_us": [
+  90,
+  214,
+  583
+ ],
+ "user_us": [
+  1820,
+  1820
+ ],
+ "first_right_pct": 100.0,
+ "first_right_kernel_pct": 100.0,
+ "first_right_user_pct": 100.0,
+ "right_ms": [
+  329,
+  1415
+ ],
+ "ever_right_pct": 99.91326973113617,
+ "by_label_first_right": {
+  "Other": "1152/1152"
+ },
+ "cpu": {
+  "busy": 6.8111084510414175,
+  "usr": 1.3107493416327507,
+  "sys": 1.340675125688293,
+  "softirq": 4.159683983720374
+ },
+ "cpu_idle_before": 1.6773162939297124,
+ "daemon_pct": 4.688243695607357,
+ "counters": {
+  "infer": 1199,
+  "fallback_req": 4,
+  "fallback_ok": 4,
+  "fallback_timeout": 0,
+  "fallback_overflow": 0,
+  "event_drop": 0,
+  "relabel": 0,
+  "pkts_captured": 38406
+ },
+ "daemon_decision_us": 1237,
+ "daemon_rss_kb": 2432
+}

@@ -1,0 +1,2 @@
+name=t_voice fps=0 conf=230 dur=60 gen=inet bytes=24000 procs=4 app=voice
+clock_server=1798100352.984342454 clock_board=1798100353 clock_pi=1798100353.976993557

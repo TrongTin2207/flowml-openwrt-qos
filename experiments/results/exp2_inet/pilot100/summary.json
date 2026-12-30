@@ -1,0 +1,58 @@
+{
+ "name": "pilot100",
+ "fps": 100.0,
+ "conf": 230,
+ "complete": 1500,
+ "flows": 1495,
+ "labelled_pct": 99.86622073578596,
+ "kernel_pct": 20.964501004688547,
+ "src": {
+  "user": 1166,
+  "kernel": 313,
+  "timeout": 14
+ },
+ "label_ms": [
+  196,
+  366
+ ],
+ "decide_us": [
+  1765,
+  18512,
+  86420
+ ],
+ "user_us": [
+  1815,
+  92246
+ ],
+ "first_right_pct": 100.0,
+ "first_right_kernel_pct": 100.0,
+ "first_right_user_pct": 100.0,
+ "right_ms": [
+  196,
+  366
+ ],
+ "ever_right_pct": 99.86622073578596,
+ "by_label_first_right": {
+  "Other": "1493/1493"
+ },
+ "cpu": {
+  "busy": 17.150473933649288,
+  "usr": 4.443127962085308,
+  "sys": 3.110189573459716,
+  "softirq": 9.597156398104266
+ },
+ "cpu_idle_before": 1.5987210231814548,
+ "daemon_pct": 18.06375436637448,
+ "counters": {
+  "infer": 1499,
+  "fallback_req": 1190,
+  "fallback_ok": 1177,
+  "fallback_timeout": 13,
+  "fallback_overflow": 0,
+  "event_drop": 0,
+  "relabel": 0,
+  "pkts_captured": 48027
+ },
+ "daemon_decision_us": 1575,
+ "daemon_rss_kb": 2944
+}

@@ -1,0 +1,58 @@
+{
+ "name": "f100_c128",
+ "fps": 100.0,
+ "conf": 128,
+ "no_conn": 6,
+ "complete": 3994,
+ "flows": 3987,
+ "labelled_pct": 100.0,
+ "kernel_pct": 99.9247554552295,
+ "src": {
+  "kernel": 3984,
+  "user": 3
+ },
+ "label_ms": [
+  238,
+  1194
+ ],
+ "decide_us": [
+  102,
+  393,
+  864
+ ],
+ "user_us": [
+  3437,
+  3519
+ ],
+ "first_right_pct": 100.0,
+ "first_right_kernel_pct": 100.0,
+ "first_right_user_pct": 100.0,
+ "right_ms": [
+  238,
+  1194
+ ],
+ "ever_right_pct": 100.0,
+ "by_label_first_right": {
+  "Other": "3987/3987"
+ },
+ "cpu": {
+  "busy": 17.494363536652244,
+  "usr": 4.107001401498994,
+  "sys": 2.540978611906648,
+  "softirq": 10.846383523246603
+ },
+ "cpu_idle_before": 3.52,
+ "daemon_pct": 17.389198369177652,
+ "counters": {
+  "infer": 3994,
+  "fallback_req": 4,
+  "fallback_ok": 4,
+  "fallback_timeout": 0,
+  "fallback_overflow": 0,
+  "event_drop": 0,
+  "relabel": 0,
+  "pkts_captured": 127867
+ },
+ "daemon_decision_us": 2925,
+ "daemon_rss_kb": 5376
+}

@@ -1,0 +1,2 @@
+name=f100_c230 fps=100 conf=230 dur=40 gen=inet
+clock_server=1798097293.857691572 clock_board=1798097293 clock_pi=1798097294.806462094

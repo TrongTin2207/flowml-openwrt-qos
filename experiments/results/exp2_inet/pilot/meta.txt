@@ -1,0 +1,2 @@
+name=pilot fps=10 conf=230 dur=10 gen=inet
+clock_server=1798095880.928392173 clock_board=1798095881 clock_pi=1798095881.949990522

@@ -1,0 +1,58 @@
+{
+ "name": "game_f100",
+ "fps": 100.0,
+ "conf": 230,
+ "no_conn": 36,
+ "complete": 17958,
+ "flows": 17166,
+ "labelled_pct": 99.96504718629849,
+ "kernel_pct": 0.0,
+ "src": {
+  "user": 13324,
+  "timeout": 3836
+ },
+ "label_ms": [
+  390,
+  1453
+ ],
+ "decide_us": [
+  3632,
+  67321,
+  103457
+ ],
+ "user_us": [
+  4038,
+  105298
+ ],
+ "first_right_pct": 98.44405594405595,
+ "first_right_kernel_pct": null,
+ "first_right_user_pct": 99.9399579705794,
+ "right_ms": [
+  391,
+  1491
+ ],
+ "ever_right_pct": 99.86601421414424,
+ "by_label_first_right": {
+  "Other": "16893/17160"
+ },
+ "cpu": {
+  "busy": 26.015085638083598,
+  "usr": 12.247704510411312,
+  "sys": 2.833766269846782,
+  "softirq": 10.933614857825502
+ },
+ "cpu_idle_before": 1.6,
+ "daemon_pct": 50.80414189748313,
+ "counters": {
+  "infer": 18119,
+  "fallback_req": 18010,
+  "fallback_ok": 13992,
+  "fallback_timeout": 4018,
+  "fallback_overflow": 0,
+  "event_drop": 0,
+  "relabel": 270,
+  "pkts_captured": 583622
+ },
+ "daemon_decision_us": 2961,
+ "daemon_rss_kb": 6784
+}

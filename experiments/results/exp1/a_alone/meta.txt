@@ -1,0 +1,2 @@
+name=a_alone mode=on dur=120 rate=20Mbit bg=0 web=0 fg=vstream warm=15 url=https://www.youtube.com/watch?v=LXb3EKWsInQ,https://www.youtube.com/watch?v=aqz-KE-bpKQ
+clock_server=1797652150.802643307 clock_board=1797652150 clock_pi=1797652152.193074631

@@ -1,0 +1,2 @@
+name=f10_c230 fps=10 conf=230 dur=40 gen=inet
+clock_server=1798096194.883349314 clock_board=1798096195 clock_pi=1798096195.877432456

@@ -1,0 +1,164 @@
+## flowmlctl stats
+flows 60  policy loaded  model loaded (v1, 2203721 B, n_pkts 32, 5 classes, 20 features)
+state: NEW=0 CAPTURE=0 INFER=0 WAIT_USER=0 SET_PRIO=0 OFFLOADED=60 RECAPTURE=0
+class: Background=0 Game=3 RTVideo=1 VStream=16 Voice=2 none=38
+source: none=0 kernel=20 user=2 timeout=0 default=38 kernel_low=0
+pending_user 0  recap_now 0
+counters:
+  flows_created        543
+  flows_destroyed      483
+  alloc_fail           0
+  bypass               434
+  pkts_seen            8119
+  pkts_captured        6453
+  capture_done         88
+  capture_timeout      479
+  infer                218
+  infer_err            0
+  default_class        349
+  fallback_req         26
+  fallback_ok          16
+  fallback_timeout     10
+  fallback_nolistener  0
+  fallback_overflow    0
+  stale_reply          10
+  permit               567
+  setprio_timeout      162
+  drift                27
+  recapture            24
+  recap_limited        4
+  pcc_cb               1032
+  pcc_cb_deny          393
+  stale_entry          0
+  gc                   29
+  model_load           2
+  event_drop           0
+latency:
+  capture    n=567      p50=1482896us p99=1482896us
+  queue      n=567      p50=6us p99=181us
+  infer      n=218      p50=45us p99=362us
+  fallback   n=16       p50=181us p99=362us
+  total      n=567      p50=1482896us p99=2965792us
+class table:
+  Background   prio_up 1:40 prio_down 1:40
+  Game         prio_up 1:10 prio_down 1:10
+  RTVideo      prio_up 1:20 prio_down 1:20
+  VStream      prio_up 1:30 prio_down 1:30
+  Voice        prio_up 1:10 prio_down 1:10
+params:
+  n_pkts                 0
+  min_pkts               8
+  capture_timeout_ms     2000
+  conf_thresh            153
+  user_timeout_ms        100
+  max_pending_user       256
+  setprio_timeout_ms     200
+  sync_period_ms         1000
+  drift_ratio_x16        48
+  drift_len              3
+  min_rate_bps           2000
+  min_recap_gap_ms       10000
+  max_recap_concurrent   64
+  default_prio_up        0
+  default_prio_down      0
+  infer_on_destroy       0
+  enable                 1
+  mon_events             1
+  bypass_ports           53
+
+## flows
+488    779219395  tcp 192.168.1.100:58931    52.123.164.71:443      OFFLOADED -            0% default          0       0 seq=0 n=3 recap=0 cap=2000950us q=5us inf=0us usr=0us tot=2000958us up=286 dn=160 drift=1.0x
+463    801356491  udp 192.168.1.100:51143    142.250.198.138:443    OFFLOADED -            0% default          0       0 seq=0 n=2 recap=0 cap=1999842us q=5us inf=0us usr=0us tot=1999850us up=4214 dn=5064 drift=1.0x
+507    2345059095 udp 192.168.1.100:58858    144.195.17.247:8801    OFFLOADED Voice       49% user       0x10010 0x10010 seq=1 n=32 recap=1 cap=916269us q=58us inf=67us usr=169us tot=916567us up=64469 dn=43564 drift=1.0x
+501    649025886  tcp 192.168.1.100:63146    144.195.17.247:443     OFFLOADED Game        89% kernel     0x10010 0x10010 seq=3 n=12 recap=3 cap=2019789us q=5us inf=37us usr=0us tot=2019834us up=295253 dn=104228 drift=1.0x
+500    3351620823 tcp 192.168.1.100:59538    162.254.193.75:443     OFFLOADED -            0% default          0       0 seq=0 n=2 recap=0 cap=2002757us q=6us inf=0us usr=0us tot=2002765us up=315 dn=144 drift=1.0x
+508    2600290652 udp 192.168.1.100:58859    144.195.17.247:8801    OFFLOADED -            0% default          0       0 seq=0 n=6 recap=0 cap=2005511us q=77us inf=0us usr=0us tot=2005590us up=302 dn=1006 drift=1.0x
+465    477826975  tcp 192.168.1.100:53364    49.213.95.22:443       OFFLOADED -            0% default          0       0 seq=0 n=4 recap=0 cap=2010725us q=5us inf=0us usr=0us tot=2010731us up=1050 dn=2032 drift=1.0x
+514    3008392568 udp 192.168.1.100:60212    144.195.17.247:8801    OFFLOADED -            0% default          0       0 seq=0 n=6 recap=0 cap=2016483us q=36us inf=0us usr=0us tot=2016520us up=306 dn=1006 drift=1.0x
+520    2991668898 tcp 192.168.1.100:61892    23.103.232.140:443     OFFLOADED -            0% default          0       0 seq=0 n=3 recap=0 cap=2004816us q=4us inf=0us usr=0us tot=2004823us up=768 dn=287 drift=1.0x
+464    3412779846 tcp 192.168.1.100:62365    57.144.186.145:443     OFFLOADED -            0% default          0       0 seq=0 n=4 recap=0 cap=2017235us q=3us inf=0us usr=0us tot=2017240us up=4210 dn=1663 drift=1.0x
+525    1184917045 tcp 192.168.1.100:55874    52.110.8.132:443       OFFLOADED -            0% default          0       0 seq=0 n=2 recap=0 cap=2007574us q=5us inf=0us usr=0us tot=2007583us up=2160 dn=729 drift=1.0x
+495    3470558163 tcp 192.168.1.100:49186    134.224.240.219:443    OFFLOADED -            0% default          0       0 seq=0 n=4 recap=0 cap=1991427us q=6us inf=0us usr=0us tot=1991435us up=2160 dn=1599 drift=1.0x
+473    1912242811 tcp 192.168.1.100:49798    57.144.186.145:443     OFFLOADED -            0% default          0       0 seq=0 n=2 recap=0 cap=2018584us q=5us inf=0us usr=0us tot=2018592us up=389 dn=374 drift=1.0x
+477    1819839160 tcp 192.168.1.100:61568    57.144.186.145:443     OFFLOADED -            0% default          0       0 seq=0 n=2 recap=0 cap=2016510us q=3us inf=0us usr=0us tot=2016516us up=3451 dn=822 drift=1.0x
+484    741030809  tcp 192.168.1.100:55632    52.123.252.5:443       OFFLOADED -            0% default          0       0 seq=0 n=2 recap=0 cap=1999562us q=6us inf=0us usr=0us tot=1999570us up=82 dn=104 drift=1.0x
+482    2098038035 tcp 192.168.1.100:60659    57.144.186.145:443     OFFLOADED -            0% default          0       0 seq=0 n=4 recap=0 cap=2002980us q=49us inf=0us usr=0us tot=2003030us up=997 dn=987 drift=1.0x
+479    991754597  tcp 192.168.1.100:52696    170.114.52.83:443      OFFLOADED -            0% default          0       0 seq=0 n=1 recap=0 cap=2012454us q=5us inf=0us usr=0us tot=2012461us up=434 dn=288 drift=1.0x
+493    796351675  tcp 192.168.1.100:63139    170.114.2.81:443       OFFLOADED VStream     89% kernel     0x10030 0x10030 seq=0 n=23 recap=0 cap=2015079us q=163us inf=38us usr=0us tot=2225074us up=2752 dn=7290 drift=1.0x
+492    1329735149 tcp 192.168.1.100:63138    170.114.52.83:443      OFFLOADED VStream     89% kernel     0x10030 0x10030 seq=0 n=26 recap=0 cap=2015090us q=37us inf=63us usr=0us tot=2225084us up=4160 dn=8749 drift=1.0x
+468    2985205281 tcp 192.168.1.100:61455    57.144.187.134:443     OFFLOADED -            0% default          0       0 seq=0 n=4 recap=0 cap=2010252us q=4us inf=0us usr=0us tot=2010259us up=513 dn=537 drift=1.0x
+481    360556049  tcp 192.168.1.100:62728    52.110.8.136:443       OFFLOADED -            0% default          0       0 seq=0 n=2 recap=0 cap=2003250us q=7us inf=0us usr=0us tot=2003260us up=944 dn=1696 drift=1.0x
+478    982571211  tcp 192.168.1.100:54709    57.144.186.141:443     OFFLOADED -            0% default          0       0 seq=0 n=4 recap=0 cap=1995186us q=4us inf=0us usr=0us tot=1995193us up=710 dn=708 drift=1.0x
+486    1210913603 tcp 192.168.1.100:63875    150.171.28.11:443      OFFLOADED -            0% default          0       0 seq=0 n=2 recap=0 cap=2005992us q=4us inf=0us usr=0us tot=2005999us up=1862 dn=1063 drift=1.0x
+543    1270542162 tcp 192.168.1.100:57365    170.114.52.83:443      OFFLOADED VStream     69% kernel     0x10030 0x10030 seq=0 n=13 recap=0 cap=2014082us q=5us inf=42us usr=0us tot=2224077us up=2374 dn=1887 drift=1.0x
+534    1238289629 tcp 192.168.1.100:59654    49.213.95.182:443      OFFLOADED VStream     69% kernel     0x10030 0x10030 seq=0 n=17 recap=0 cap=2017477us q=4us inf=50us usr=0us tot=2227477us up=1632 dn=2463 drift=1.0x
+487    983678371  tcp 192.168.1.100:60177    52.110.8.155:443       OFFLOADED -            0% default          0       0 seq=0 n=2 recap=0 cap=2011846us q=6us inf=0us usr=0us tot=2011855us up=82 dn=104 drift=1.0x
+512    345242392  udp 192.168.1.100:60209    144.195.17.247:8801    OFFLOADED -            0% default          0       0 seq=0 n=4 recap=0 cap=2016589us q=7us inf=0us usr=0us tot=2016600us up=306 dn=892 drift=1.0x
+474    291720624  tcp 192.168.1.100:60731    57.144.186.145:443     OFFLOADED -            0% default          0       0 seq=0 n=2 recap=0 cap=2009731us q=34us inf=0us usr=0us tot=2009766us up=393 dn=374 drift=1.0x
+518    2619875859 tcp 192.168.1.100:63149    170.114.52.123:443     OFFLOADED VStream     89% kernel     0x10030 0x10030 seq=0 n=22 recap=0 cap=2015384us q=4us inf=48us usr=0us tot=2225384us up=2701 dn=7730 drift=1.0x
+503    4273665555 tcp 192.168.1.100:63147    144.195.17.247:443     OFFLOADED VStream     89% kernel     0x10030 0x10030 seq=0 n=32 recap=0 cap=940100us q=16us inf=61us usr=0us tot=1154183us up=6103 dn=12020 drift=1.0x
+490    3766631866 tcp 192.168.1.100:63137    170.114.52.5:443       OFFLOADED VStream     89% kernel     0x10030 0x10030 seq=0 n=32 recap=0 cap=739407us q=50us inf=184us usr=0us tot=740225us up=4123 dn=48725 drift=1.0x
+475    2616544575 tcp 192.168.1.100:51469    57.144.186.145:443     OFFLOADED -            0% default          0       0 seq=0 n=2 recap=0 cap=2008047us q=9us inf=0us usr=0us tot=2008059us up=389 dn=374 drift=1.0x
+524    3472838061 tcp 192.168.1.100:63130    52.108.8.12:443        OFFLOADED -            0% default          0       0 seq=0 n=2 recap=0 cap=2012735us q=6us inf=0us usr=0us tot=2012743us up=41 dn=52 drift=1.0x
+532    1092202790 tcp 192.168.1.100:55878    52.123.168.126:443     OFFLOADED -            0% default          0       0 seq=0 n=3 recap=0 cap=2010291us q=5us inf=0us usr=0us tot=2010299us up=138 dn=87 drift=1.0x
+466    3062383898 tcp 192.168.1.100:54432    170.114.52.5:443       OFFLOADED -            0% default          0       0 seq=0 n=1 recap=0 cap=2000054us q=5us inf=0us usr=0us tot=2000061us up=336 dn=272 drift=1.0x
+483    2376420425 tcp 192.168.1.100:57625    57.144.186.141:443     OFFLOADED -            0% default          0       0 seq=0 n=4 recap=0 cap=2009313us q=7us inf=0us usr=0us tot=2009322us up=710 dn=708 drift=1.0x
+529    857930753  udp 192.168.1.100:63863    142.251.156.119:443    OFFLOADED VStream     80% kernel     0x10030 0x10030 seq=0 n=32 recap=0 cap=122293us q=12us inf=59us usr=0us tot=124705us up=2865 dn=32703 drift=1.0x
+519    19174893   tcp 192.168.1.100:63150    134.224.241.227:443    OFFLOADED VStream     69% kernel     0x10030 0x10030 seq=0 n=25 recap=0 cap=1995174us q=14us inf=54us usr=0us tot=2215171us up=4040 dn=5301 drift=1.0x
+513    1569797428 udp 192.168.1.100:60211    144.195.17.247:8801    OFFLOADED Game        80% kernel     0x10010 0x10010 seq=0 n=32 recap=0 cap=790902us q=12us inf=57us usr=0us tot=839526us up=7114 dn=6856 drift=1.0x
+523    582578496  tcp 192.168.1.100:63151    170.114.52.5:443       OFFLOADED VStream    100% kernel     0x10030 0x10030 seq=0 n=32 recap=0 cap=143839us q=22us inf=62us usr=0us tot=144474us up=1641 dn=20493 drift=1.0x
+467    1017768220 udp 192.168.1.100:59817    52.108.9.12:443        OFFLOADED VStream     69% kernel     0x10030 0x10030 seq=0 n=13 recap=0 cap=2014194us q=5us inf=41us usr=0us tot=2224193us up=25166 dn=7977 drift=1.0x
+504    3810387606 tcp 192.168.1.100:51669    170.114.2.75:443       OFFLOADED -            0% default          0       0 seq=0 n=6 recap=0 cap=2009496us q=12us inf=0us usr=0us tot=2009511us up=568 dn=654 drift=1.0x
+530    2743794915 tcp 192.168.1.100:49966    52.123.252.41:443      OFFLOADED -            0% default          0       0 seq=0 n=2 recap=0 cap=2006102us q=4us inf=0us usr=0us tot=2006109us up=41 dn=52 drift=1.0x
+511    3601483659 udp 192.168.1.100:60210    144.195.17.247:8801    OFFLOADED Game        80% kernel     0x10010 0x10010 seq=0 n=32 recap=0 cap=823923us q=18us inf=55us usr=0us tot=884670us up=9770 dn=7121 drift=1.0x
+541    1820409414 tcp 192.168.1.100:57364    203.162.89.208:443     OFFLOADED VStream     69% kernel     0x10030 0x10030 seq=0 n=12 recap=0 cap=2009344us q=4us inf=39us usr=0us tot=2219338us up=3606 dn=443 drift=1.0x
+516    3421839172 udp 192.168.1.100:60214    144.195.17.247:8801    OFFLOADED Voice       49% user       0x10010 0x10010 seq=0 n=12 recap=0 cap=2016418us q=53us inf=40us usr=106us tot=2226401us up=5159 dn=4648 drift=1.0x
+527    3976449155 tcp 192.168.1.100:63152    170.114.52.5:443       OFFLOADED VStream     89% kernel     0x10030 0x10030 seq=0 n=31 recap=0 cap=2014934us q=4us inf=61us usr=0us tot=2234934us up=1561 dn=18375 drift=1.0x
+510    1318089600 tcp 192.168.1.100:63264    172.188.155.25:443     OFFLOADED -            0% default          0       0 seq=0 n=2 recap=0 cap=1998296us q=5us inf=0us usr=0us tot=1998304us up=147 dn=215 drift=1.0x
+485    2863337436 tcp 192.168.1.100:54954    170.114.52.5:443       OFFLOADED -            0% default          0       0 seq=0 n=1 recap=0 cap=1994420us q=4us inf=0us usr=0us tot=1994428us up=434 dn=288 drift=1.0x
+505    3919426861 udp 192.168.1.100:58857    144.195.17.247:8801    OFFLOADED RTVideo    100% kernel     0x10020 0x10020 seq=4 n=32 recap=4 cap=53801us q=90us inf=61us usr=0us tot=53955us up=4008407 dn=5329758 drift=1.0x
+491    1122448623 tcp 192.168.1.100:54433    170.114.52.5:443       OFFLOADED -            0% default          0       0 seq=0 n=1 recap=0 cap=2018623us q=7us inf=1us usr=0us tot=2018634us up=272 dn=208 drift=1.0x
+502    3224742845 udp 192.168.1.100:56818    52.110.8.130:443       OFFLOADED VStream     69% kernel     0x10030 0x10030 seq=0 n=13 recap=0 cap=2018184us q=34us inf=42us usr=0us tot=2228182us up=16185 dn=2717 drift=1.0x
+517    3540492706 tcp 192.168.1.100:63148    170.114.52.5:443       OFFLOADED VStream    100% kernel     0x10030 0x10030 seq=0 n=27 recap=0 cap=1993965us q=104us inf=46us usr=0us tot=2203949us up=2845 dn=11573 drift=1.0x
+489    1285024032 tcp 192.168.1.100:50336    170.114.52.5:443       OFFLOADED -            0% default          0       0 seq=0 n=1 recap=0 cap=2019689us q=4us inf=0us usr=0us tot=2019695us up=272 dn=208 drift=1.0x
+515    4035125507 udp 192.168.1.100:60213    144.195.17.247:8801    OFFLOADED -            0% default          0       0 seq=0 n=4 recap=0 cap=2016430us q=45us inf=0us usr=0us tot=2016476us up=302 dn=892 drift=1.0x
+526    2732943971 tcp 192.168.1.100:51422    23.103.232.168:443     OFFLOADED -            0% default          0       0 seq=0 n=2 recap=0 cap=2019180us q=5us inf=0us usr=0us tot=2019188us up=41 dn=52 drift=1.0x
+494    2469745053 tcp 192.168.1.100:53077    52.123.252.5:443       OFFLOADED -            0% default          0       0 seq=0 n=2 recap=0 cap=2003123us q=4us inf=0us usr=0us tot=2003130us up=82 dn=104 drift=1.0x
+469    3059135662 tcp 192.168.1.100:54149    52.110.8.152:443       OFFLOADED -            0% default          0       0 seq=0 n=2 recap=0 cap=1999520us q=7us inf=0us usr=0us tot=1999529us up=694 dn=714 drift=1.0x
+528    1392754843 tcp 192.168.1.100:63153    49.213.114.28:443      OFFLOADED VStream     80% kernel     0x10030 0x10030 seq=0 n=32 recap=0 cap=726964us q=13us inf=57us usr=0us tot=924161us up=3034 dn=3995 drift=1.0x
+476    4113112467 tcp 192.168.1.100:54992    57.144.186.141:443     OFFLOADED -            0% default          0       0 seq=0 n=2 recap=0 cap=2003138us q=6us inf=0us usr=0us tot=2003146us up=395 dn=380 drift=1.0x
+
+## tc -s class show dev eth0
+60 flows
+class ppehtb 1:1 root burst 100Kb rate 1Gbit cburst 100Kb crate 1Gbit priority 0 quantum 1540b overhead 0b 
+ Sent 10419812 bytes 15081 pkt (dropped 0, overlimits 0 requeues 0) 
+--
+class ppehtb 1:10 parent 1:1 leaf 10: burst 100Kb rate 10Mbit cburst 100Kb crate 1Gbit priority 0 quantum 1540b overhead 0b 
+ Sent 354419 bytes 2559 pkt (dropped 0, overlimits 0 requeues 0) 
+--
+class ppehtb 1:20 parent 1:1 leaf 20: burst 100Kb rate 10Mbit cburst 100Kb crate 1Gbit priority 1 quantum 1540b overhead 0b 
+ Sent 9340464 bytes 9845 pkt (dropped 0, overlimits 0 requeues 0) 
+--
+class ppehtb 1:30 parent 1:1 leaf 30: burst 100Kb rate 10Mbit cburst 100Kb crate 1Gbit priority 2 quantum 1540b overhead 0b 
+ Sent 284143 bytes 1076 pkt (dropped 0, overlimits 0 requeues 0) 
+--
+class ppehtb 1:40 parent 1:1 leaf 40: burst 100Kb rate 10Mbit cburst 100Kb crate 1Gbit priority 3 quantum 1540b overhead 0b 
+ Sent 440786 bytes 1601 pkt (dropped 0, overlimits 0 requeues 0) 
+
+## fbd
+flowml-fbd: kernel model v1 (5 classes), 5 of 5 classes of this model matched
+flowml-fbd: rf_n32_t10_d20.blob: 10 trees, 119104 nodes, n_pkts 32; user_timeout_ms 100
+fid 507 udp 192.168.1.100:58858 > 144.195.17.247:8801 n=15 kernel Voice 51% -> user Voice 51% (162us)
+fid 516 udp 192.168.1.100:60214 > 144.195.17.247:8801 n=12 kernel Voice 49% -> user Voice 49% (141us)
+fid 533 udp 192.168.1.100:63912 > 52.110.8.138:443 n=16 kernel RTVideo 49% -> user RTVideo 49% (175us)
+fid 535 udp 192.168.1.100:53792 > 52.110.8.138:443 n=16 kernel RTVideo 49% -> user RTVideo 49% (178us)
+flowml-fbd: kernel model v1 (5 classes), 5 of 5 classes of this model matched
+fid 501 tcp 192.168.1.100:63146 > 144.195.17.247:443 n=32 kernel Game 40% -> user Game 40% (213us)
+fid 507 udp 192.168.1.100:58858 > 144.195.17.247:8801 n=32 kernel Voice 49% -> user Voice 49% (155us)
+## events by type
+     90 "event":"CLASSIFIED"
+     83 "event":"DESTROY"
+     10 "event":"DRIFT"
+## ecm
+ppe_accel=47
+0

@@ -1,0 +1,5 @@
+from data5 import *
+L = load5(); X, y = L["X"], L["y"]; la = L["last"]; R = [l.rstrip("\n").split(",") for l in open(H / "data/live/rows5.csv")]; M = np.array([[float(v) for v in r[2:]] for r in R if len(r) == 222 and "74.125.250.243|3478" in r[0]], "f4"); print("ids", {r[0] for r in R if "74.125.250.243|3478" in r[0]}, "mid", (M[:, 187] == -1).mean())
+k = la[(y[la] == 2) & (L["T"][la] > 30)]; print("RTVideo apps", pd.Series(L["app"][la][y[la] == 2]).value_counts().to_dict()); print("Voice apps", pd.Series(L["app"][la][y[la] == 4]).value_counts().to_dict())
+for n, i in (("up B/pkt", 10), ("down B/pkt", 11), ("up share bytes", 12), ("up share pkts", 13), ("log rate", 14)): print(n, "PC", np.quantile(M[:, i], [.1, .5, .9]).round(2), "RTVideo", np.quantile(X[k, i], [.1, .5, .9]).round(2), "Game", np.quantile(X[la][y[la] == 1][:, i], [.1, .5, .9]).round(2))
+for j in range(0, len(M), max(1, len(M) // 8)): print("age", M[j, 0].round(), "recent kB/s up/down", round(float(np.expm1(M[j, 54 + 9]) / 1.055 / 1e3), 1), round(float(np.expm1(M[j, 54 + 27]) / 1.055 / 1e3), 1), "B/pkt", M[j, 90:92].round())

@@ -1,0 +1,2 @@
+name=f100_c128 fps=100 conf=128 dur=40 gen=inet bytes=24000 procs=4
+clock_server=1798099055.905061220 clock_board=1798099056 clock_pi=1798099056.877570416

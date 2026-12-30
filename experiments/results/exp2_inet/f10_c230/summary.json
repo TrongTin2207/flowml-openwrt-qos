@@ -1,0 +1,57 @@
+{
+ "name": "f10_c230",
+ "fps": 10.0,
+ "conf": 230,
+ "complete": 400,
+ "flows": 400,
+ "labelled_pct": 100.0,
+ "kernel_pct": 19.5,
+ "src": {
+  "user": 322,
+  "kernel": 78
+ },
+ "label_ms": [
+  151,
+  239
+ ],
+ "decide_us": [
+  1249,
+  1840,
+  2327
+ ],
+ "user_us": [
+  1175,
+  1995
+ ],
+ "first_right_pct": 99.75,
+ "first_right_kernel_pct": 100.0,
+ "first_right_user_pct": 99.68944099378882,
+ "right_ms": [
+  151,
+  239
+ ],
+ "ever_right_pct": 99.75,
+ "by_label_first_right": {
+  "Other": "399/400"
+ },
+ "cpu": {
+  "busy": 3.2520812121938074,
+  "usr": 0.550997185123076,
+  "sys": 1.2637000658800983,
+  "softirq": 1.437383961190633
+ },
+ "cpu_idle_before": 1.6,
+ "daemon_pct": 1.5520534819097798,
+ "counters": {
+  "infer": 401,
+  "fallback_req": 323,
+  "fallback_ok": 323,
+  "fallback_timeout": 0,
+  "fallback_overflow": 0,
+  "event_drop": 0,
+  "relabel": 0,
+  "pkts_captured": 12848
+ },
+ "daemon_decision_us": 1042,
+ "daemon_rss_kb": 1920
+}

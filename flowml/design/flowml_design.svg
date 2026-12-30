@@ -1,0 +1,230 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 1290" width="1240" height="1290">
+<style>
+text{font-family:"DejaVu Sans",Arial,sans-serif;font-size:12px;fill:#1b2420}
+.s{font-size:11px;fill:#4b5751}.mid{text-anchor:middle}.end{text-anchor:end}.b{font-weight:bold}
+.h{font-size:17px;font-weight:bold}.h2{font-size:14px;font-weight:bold;fill:#0f3d36}
+.mono{font-family:"DejaVu Sans Mono",monospace;font-size:11px}
+.blk{fill:#fbe8cf;stroke:#b45309;stroke-width:1.3}
+.ecmb{fill:#fde68a;stroke:#b45309;stroke-width:2}.qd{fill:#ffffff;stroke:#0f766e;stroke-width:1.5}
+.modb{fill:#dbeafe;stroke:#1d4ed8;stroke-width:2}.modf{fill:#eff6ff;stroke:#1d4ed8;stroke-width:1.5;stroke-dasharray:6 3}
+.ent{fill:#ffffff;stroke:#1d4ed8;stroke-width:1.3}.comp{fill:#dbeafe;stroke:#1d4ed8;stroke-width:1.2}
+.ppef{fill:#d5efea;stroke:#0f766e;stroke-width:1.5}.acct{fill:#ffffff;stroke:#0f766e;stroke-width:1.3}
+.pccb{fill:#f3e8ff;stroke:#7e22ce;stroke-width:1.5}
+.pol{fill:#e0f2fe;stroke:#0369a1;stroke-width:1.8}.polL{stroke:#0369a1;stroke-width:2;fill:none}.pcol{fill:#0369a1}
+.stt{fill:#f5f7f4;stroke:#4b5751;stroke-width:1.3}.sttw{fill:#fee2e2;stroke:#b91c1c;stroke-width:1.5}
+.sto{fill:#d5efea;stroke:#0f766e;stroke-width:1.5}
+.flow{stroke:#1b2420;stroke-width:1.6;fill:none}.back{stroke:#b91c1c;stroke-width:1.6;fill:none;stroke-dasharray:5 3}
+.ecmL{stroke:#b45309;stroke-width:2;fill:none;stroke-dasharray:6 4}
+.sync{stroke:#0f766e;stroke-width:1.8;fill:none;stroke-dasharray:3 3}.pccL{stroke:#7e22ce;stroke-width:2;fill:none}
+.sttu{fill:#ede9fe;stroke:#6d28d9;stroke-width:1.5}.app{fill:#ede9fe;stroke:#6d28d9;stroke-width:1.3}
+.usrL{stroke:#6d28d9;stroke-width:1.8;fill:none;stroke-dasharray:4 3}.usr{fill:#6d28d9}
+.mod{fill:#1d4ed8}.ecm{fill:#b45309}.sy{fill:#0f766e}.pcc{fill:#7e22ce}.warnt{fill:#b91c1c}
+</style>
+<defs>
+<marker id="ah" markerWidth="7" markerHeight="7" refX="7" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 z" fill="#1b2420"/></marker>
+<marker id="ae" markerWidth="7" markerHeight="7" refX="7" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 z" fill="#b45309"/></marker>
+<marker id="as" markerWidth="7" markerHeight="7" refX="7" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 z" fill="#0f766e"/></marker>
+<marker id="au" markerWidth="7" markerHeight="7" refX="7" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 z" fill="#6d28d9"/></marker>
+<marker id="ap" markerWidth="7" markerHeight="7" refX="7" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 z" fill="#7e22ce"/></marker>
+<marker id="ao" markerWidth="7" markerHeight="7" refX="7" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 z" fill="#0369a1"/></marker>
+<marker id="ar" markerWidth="7" markerHeight="7" refX="7" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 z" fill="#b91c1c"/></marker>
+</defs>
+<rect width="1240" height="1290" fill="#ffffff"/>
+<text class="h" x="20" y="30">flowml: capture 32 gói → model kernel / userspace → QoS → PPE offload → xét lại theo bộ đếm</text>
+<text class="s" x="20" y="48">vnpt-2 / vnpt-3 (IPQ5332, kernel 6.6.47) · 5 nhãn: Other, Game, RTVideo, VStream, Voice · chi tiết: flowml_design.md</text>
+<text class="h2" x="20" y="82">1. Đường dữ liệu (gói chỉ lên CPU khi flow chưa ở OFFLOADED)</text>
+<rect class="blk" x="20" y="100" width="164" height="56" rx="4"/>
+<text class="mid b" x="102.0" y="118">Gói vào</text>
+<text class="mid s" x="102.0" y="134">eth0.x / eth1 / wifi</text>
+<rect class="blk" x="224" y="100" width="164" height="56" rx="4"/>
+<text class="mid b" x="306.0" y="118">conntrack</text>
+<text class="mid s" x="306.0" y="134">+ NAT</text>
+<path class="flow" d="M184,128.0 H224" marker-end="url(#ah)"/>
+<rect class="blk" x="428" y="100" width="164" height="56" rx="4"/>
+<text class="mid b" x="510.0" y="118">Định tuyến</text>
+<text class="mid s" x="510.0" y="134">gói chuyển tiếp</text>
+<path class="flow" d="M388,128.0 H428" marker-end="url(#ah)"/>
+<rect class="modb" x="632" y="100" width="164" height="56" rx="4"/>
+<text class="mid b" x="714.0" y="118">HOOK flowml_core</text>
+<text class="mid s" x="714.0" y="134">POST_ROUTING · NAT_SRC+1</text>
+<text class="mid s" x="714.0" y="148">chạy ngay trước ECM</text>
+<path class="flow" d="M592,128.0 H632" marker-end="url(#ah)"/>
+<rect class="ecmb" x="836" y="100" width="164" height="56" rx="4"/>
+<text class="mid b" x="918.0" y="118">HOOK ECM</text>
+<text class="mid s" x="918.0" y="134">POST_ROUTING · NAT_SRC+1</text>
+<text class="mid s" x="918.0" y="148">classifier dscp + PCC</text>
+<path class="flow" d="M796,128.0 H836" marker-end="url(#ah)"/>
+<rect class="qd" x="1040" y="100" width="164" height="56" rx="4"/>
+<text class="mid b" x="1122.0" y="118">qdisc ppehtb</text>
+<text class="mid s" x="1122.0" y="134">eth0</text>
+<path class="flow" d="M1000,128.0 H1040" marker-end="url(#ah)"/>
+<text class="end s b mod" x="792" y="172">① CAPTURE / RECAPTURE: ghi gói TCP/UDP vào ring</text>
+<text class="end s b mod" x="792" y="186">② mọi state: skb-&gt;priority = prio_up / prio_down</text>
+<text class="s b ecm" x="840" y="172">dscp: skb-&gt;priority → qos tag</text>
+<text class="s b ecm" x="840" y="186">PCC: hỏi flowml permit / deny</text>
+<rect class="ppef" x="860" y="212" width="360" height="96" rx="4"/>
+<text class="mid b" x="1040" y="230">PPE: rule chuyển tiếp phần cứng</text>
+<text class="mid s warnt" x="1040" y="248">qos tag chốt lúc tạo rule → đổi nhãn phải decel</text>
+<text class="mid s" x="1040" y="264">1:10 Voice, Game · 1:20 RTVideo</text>
+<text class="mid s" x="1040" y="280">1:30 VStream · 1:40 Other, chưa có nhãn</text>
+<text class="mid s" x="1040" y="298">gói đã offload không lên CPU · PAUSE cổng PPE tắt</text>
+<path class="ecmL" d="M918.0,192 V212" marker-end="url(#ae)"/>
+<text class="end s ecm" x="908.0" y="206">tạo rule khi permit</text>
+<rect class="acct" x="540" y="242" width="250" height="44" rx="4"/>
+<text class="mid b" x="665" y="260">conntrack acct</text>
+<text class="mid s" x="665" y="276">byte / gói mỗi chiều, PPE đẩy về ~1 lần/s</text>
+<path class="sync" d="M860,264 H790" marker-end="url(#as)"/>
+<text class="h2" x="20" y="352">2. Kernel: flowml_core.ko (giữ flow, điều khiển offload) + flowml_policy.ko (model)</text>
+<rect class="modf" x="20" y="362" width="820" height="300" rx="8"/>
+<rect class="ent" x="40" y="382" width="330" height="212" rx="4"/>
+<text class="mid b" x="205" y="402">entry của một flow</text>
+<text class="mono b" x="50" y="424">khoá</text>
+<text class="s" x="152" y="424">by_ct: nf_conn* · by_tk: tuple gốc</text>
+<text class="mono b" x="50" y="445">chk</text>
+<text class="s" x="152" y="445">phát hiện nf_conn bị cấp lại</text>
+<text class="mono b" x="50" y="466">fid, seq</text>
+<text class="s" x="152" y="466">khớp câu trả lời của userspace</text>
+<text class="mono b" x="50" y="487">state</text>
+<text class="s" x="152" y="487">CAPTURE … OFFLOADED (mục 3)</text>
+<text class="mono b" x="50" y="508">ring*</text>
+<text class="s" x="152" y="508">32 × 4 B {dir:1, size:11, iat_us:20}</text>
+<text class="mono b" x="50" y="529">cls,conf,src</text>
+<text class="s" x="152" y="529">+ k_cls, k_conf (nhãn kernel)</text>
+<text class="mono b" x="50" y="550">prio_up/down</text>
+<text class="s" x="152" y="550">classid ppehtb, lấy từ blob model</text>
+<text class="mono b" x="50" y="571">hist[8]</text>
+<text class="s" x="152" y="571">byte, gói mỗi chiều × 8 nhịp</text>
+<text class="s" x="40" y="618">genetlink "flowml" → userspace (mục 4)</text>
+<text class="s" x="40" y="634">debugfs: flowml/flows, flowml/stats</text>
+<text class="s" x="40" y="650">enable: 0 bypass · 1 quản lý · 2 chỉ theo dõi</text>
+<rect class="comp" x="400" y="378" width="410" height="46" rx="4"/>
+<text class="mid b" x="605.0" y="396">Hook gói (softirq)</text>
+<text class="mid s" x="605.0" y="412">tra by_ct → ghi ring (tách segment GSO) + skb-&gt;priority</text>
+<path class="flow" d="M400,401 H370" marker-end="url(#ah)"/>
+<rect class="comp" x="400" y="432" width="410" height="46" rx="4"/>
+<text class="mid b" x="605.0" y="450">Hàng đợi suy luận (workqueue có thứ tự)</text>
+<text class="mid s" x="605.0" y="466">policy.infer → tự quyết (EV_RING) hoặc FALLBACK_REQ</text>
+<path class="flow" d="M400,455 H370" marker-end="url(#ah)"/>
+<rect class="comp" x="400" y="486" width="410" height="46" rx="4"/>
+<text class="mid b" x="605.0" y="504">fast_work · 20 ms</text>
+<text class="mid s" x="605.0" y="520">hết hạn WAIT_USER → nhãn kernel · SET_PRIO xong → permit</text>
+<path class="flow" d="M400,509 H370" marker-end="url(#ah)"/>
+<rect class="comp" x="400" y="540" width="410" height="46" rx="4"/>
+<text class="mid b" x="605.0" y="558">sync_work · 1 s</text>
+<text class="mid s" x="605.0" y="574">lịch sử bộ đếm · drift → recapture (đang tắt) · dọn entry treo</text>
+<path class="flow" d="M400,563 H370" marker-end="url(#ah)"/>
+<rect class="comp" x="400" y="594" width="410" height="46" rx="4"/>
+<text class="mid b" x="605.0" y="612">Notifier conntrack IPCT_DESTROY</text>
+<text class="mid s" x="605.0" y="628">EV_DESTROY, xoá entry</text>
+<path class="flow" d="M400,617 H370" marker-end="url(#ah)"/>
+<path class="sync" d="M770,286 V340 H826 V563 H810" marker-end="url(#as)"/>
+<rect class="pccb" x="880" y="362" width="340" height="40" rx="4"/>
+<text class="mid b" x="1050" y="387">ECM · classifier PCC (một chỗ đăng ký)</text>
+<path class="pccL" d="M1050,362 V308" marker-end="url(#ap)"/>
+<path class="pccL" d="M840,446 H900 V402" marker-end="url(#ap)"/>
+<text class="mono pcc" x="914" y="424">callback: deny, trừ khi OFFLOADED</text>
+<text class="mono pcc" x="914" y="439">permit: khi vào OFFLOADED</text>
+<text class="mono pcc" x="914" y="454">decel: đổi ưu tiên flow đã offload</text>
+<text class="mono pcc" x="914" y="469">deny: khi RECAPTURE</text>
+<rect class="pol" x="880" y="494" width="340" height="168" rx="6"/>
+<text class="mid b pcol" x="1050" y="514">flowml_policy.ko · model kernel</text>
+<text class="mid s" x="1050" y="534">ops: validate · infer · drift</text>
+<text class="mid s" x="1050" y="550">34 đặc trưng số nguyên Q32 từ 32 gói đầu:</text>
+<text class="mid s" x="1050" y="566">số gói + 33 giá trị OFF32 (hỏi–đáp, thống kê gói)</text>
+<text class="mid s" x="1050" y="582">Random Forest 30 cây, sâu 12 · k5.blob</text>
+<text class="mid s" x="1050" y="598">độ tin = phiếu nhãn thắng / số cây (0..255)</text>
+<text class="mid s" x="1050" y="614">blob mang bảng lớp → prio_up / prio_down</text>
+<text class="mid s" x="1050" y="630">nạp qua LOAD_MODEL, đổi model bằng RCU</text>
+<text class="mid s" x="1050" y="646">flowml_eval.h: cùng mã lúc huấn luyện và lúc chạy</text>
+<path class="polL" d="M840,578 H880" marker-end="url(#ao)"/>
+<text class="mid s pcol" x="860" y="570">infer</text>
+<text class="h2" x="20" y="702">3. Máy trạng thái của một flow</text>
+<rect class="stt" x="20" y="774" width="190" height="54" rx="10"/>
+<text class="mid b" x="115.0" y="796">CAPTURE</text>
+<text class="mid s" x="115.0" y="814">deny · ghi ring, prio 1:40</text>
+<rect class="stt" x="262" y="774" width="160" height="54" rx="10"/>
+<text class="mid b" x="342.0" y="796">INFER</text>
+<text class="mid s" x="342.0" y="814">model kernel</text>
+<rect class="stt" x="520" y="774" width="190" height="54" rx="10"/>
+<text class="mid b" x="615.0" y="796">SET_PRIO</text>
+<text class="mid s" x="615.0" y="814">deny · gói mang prio mới</text>
+<rect class="sto" x="800" y="774" width="190" height="54" rx="10"/>
+<text class="mid b" x="895.0" y="796">OFFLOADED</text>
+<text class="mid s" x="895.0" y="814">permit · gói đi trên PPE</text>
+<rect class="sttw" x="1050" y="774" width="170" height="54" rx="10"/>
+<text class="mid b" x="1135.0" y="796">RECAPTURE</text>
+<text class="mid s" x="1135.0" y="814">deny · thu lại 32 gói</text>
+<path class="flow" d="M210,801.0 H262" marker-end="url(#ah)"/>
+<text class="mid s b" x="236" y="766">đủ 32 gói</text>
+<path class="flow" d="M422,801.0 H520" marker-end="url(#ah)"/>
+<text class="mid s b" x="471" y="766">đủ tin ≥ conf_thresh, thu từ gói đầu</text>
+<path class="flow" d="M710,801.0 H800" marker-end="url(#ah)"/>
+<text class="mid s b" x="755" y="766">thấy 2 chiều / timeout</text>
+<path class="flow" d="M990,801.0 H1050" marker-end="url(#ah)"/>
+<text class="mid s b warnt" x="1020" y="766">RECLASSIFY</text>
+<text class="s" x="20" y="844">gói đầu → tạo entry</text>
+<path class="back" d="M1135,774 V738 H342 V774" marker-end="url(#ar)"/>
+<text class="mid s warnt" x="738" y="732">đủ 32 gói → INFER; flow thu giữa chừng luôn hỏi userspace</text>
+<rect class="sttu" x="262" y="878" width="160" height="54" rx="10"/>
+<text class="mid b" x="342" y="900">WAIT_USER</text>
+<text class="mid s" x="342" y="918">deny · prio tạm</text>
+<path class="usrL" d="M342,828 V878" marker-end="url(#au)"/>
+<text class="s b usr" x="350" y="858">kém tin / thu giữa chừng → FALLBACK_REQ</text>
+<path class="usrL" d="M422,905 H590 V830" marker-end="url(#au)"/>
+<text class="s b usr" x="432" y="895">SET_CLASS (key, fid, seq khớp)</text>
+<text class="s usr" x="432" y="922">hoặc hết user_timeout_ms → nhãn kernel</text>
+<path class="usrL" d="M895,828 V878 H660 V830" marker-end="url(#au)"/>
+<text class="s b usr" x="905" y="860">flowml-off xét lại theo bộ đếm:</text>
+<text class="s usr" x="905" y="874">SET_CLASS nhãn khác → decel,</text>
+<text class="s usr" x="905" y="888">tạo lại rule với ưu tiên mới</text>
+<text class="s b" x="20" y="964">IPCT_DESTROY ở bất kỳ state nào → xoá entry. Flow chưa đủ 32 gói ở lại CPU với ưu tiên mặc định 1:40.</text>
+<text class="s" x="20" y="982">Nguồn nhãn: kernel · user · timeout · kernel_low (không có daemon hoặc quá max_pending_user) · default.  Chưa nạp policy / model → bypass, ECM offload như thường.</text>
+<text class="h2" x="20" y="1016">4. Userspace qua generic netlink "flowml" (2 nhóm multicast)</text>
+<rect class="modf" x="20" y="1026" width="560" height="236" rx="8"/>
+<text class="mid b mod" x="300" y="1046">genetlink family (trong flowml_core)</text>
+<text class="s b" x="36" y="1066.0">Lệnh</text>
+<text class="mono" x="46" y="1082.5">GET_FLOWS / GET_STATS</text>
+<text class="s" x="250" y="1082.5">flow_info · bộ đếm, histogram, tham số</text>
+<text class="mono" x="46" y="1099.0">SET_CLASS</text>
+<text class="s" x="250" y="1099.0">{key, fid, seq, cls, conf}; lệch seq → ESTALE</text>
+<text class="mono" x="46" y="1115.5">LOAD_MODEL / UNLOAD_MODEL</text>
+<text class="s" x="250" y="1115.5">blob gửi theo đoạn 16 KiB</text>
+<text class="mono" x="46" y="1132.0">SET_PARAM</text>
+<text class="s" x="250" y="1132.0">cả struct flowml_params</text>
+<text class="mono" x="46" y="1148.5">RECLASSIFY</text>
+<text class="s" x="250" y="1148.5">một flow hoặc tất cả → RECAPTURE</text>
+<text class="mono" x="46" y="1165.0">MON_ON / MON_OFF</text>
+<text class="s" x="250" y="1165.0">bật / tắt event giám sát</text>
+<text class="s b" x="36" y="1181.5">Nhóm fallback</text>
+<text class="mono" x="46" y="1198.0">EV_FALLBACK_REQ</text>
+<text class="s" x="250" y="1198.0">ring + đặc trưng + nhãn kernel; chờ trả lời</text>
+<text class="mono" x="46" y="1214.5">EV_RING</text>
+<text class="s" x="250" y="1214.5">ring của flow kernel đã tự quyết</text>
+<text class="s b" x="36" y="1231.0">Nhóm monitor</text>
+<text class="mono" x="46" y="1247.5">EV_CLASSIFIED / EV_DRIFT / EV_DESTROY</text>
+<text class="s" x="250" y="1247.5"></text>
+<rect class="app" x="664" y="1026" width="556" height="122" rx="8"/>
+<text class="mid b" x="942.0" y="1046">flowml-off · model userspace</text>
+<text class="mid s" x="942.0" y="1064">XGBoost 5 × 200 cây (off5.fcm) · 220 đặc trưng · độ lệch theo tuổi flow</text>
+<text class="mid s" x="942.0" y="1079">32 gói đầu + chuỗi bộ đếm theo nhịp PPE (~1 s) + flow khác của cùng máy</text>
+<text class="mid s" x="942.0" y="1094">trả lời FALLBACK_REQ; giữ ring từ EV_RING cho các lần xét sau</text>
+<text class="mid s" x="942.0" y="1109">flow &gt; 15 kB: xét lại ở tuổi 0, 1, 2, 3, 5, 8, 12, 16, 20, 30 … 600 s, rồi mỗi 60 s</text>
+<text class="mid s" x="942.0" y="1124">nhãn khác → SET_CLASS · flow đã offload chưa thấy gói → RECLASSIFY</text>
+<text class="mid s" x="942.0" y="1139">-R FILE: ghi hàng đặc trưng làm dữ liệu huấn luyện</text>
+<rect class="app" x="664" y="1160" width="556" height="50" rx="8"/>
+<text class="mid b" x="942.0" y="1180">flowml-mon · web :8088</text>
+<text class="mid s" x="942.0" y="1198">dump định kỳ + nhóm monitor → /api/stats · /api/flows · /api/flow · /api/events</text>
+<rect class="app" x="664" y="1222" width="556" height="40" rx="8"/>
+<text class="mid b" x="942.0" y="1240">flowmlctl</text>
+<text class="mid s" x="942.0" y="1255">load k5.blob · set tham số · stats · flows · reclassify · check</text>
+<path class="usrL" d="M580,1058 H664" marker-end="url(#au)"/>
+<text class="mid s usr" x="622.0" y="1052">REQ, RING</text>
+<path class="usrL" d="M664,1088 H580" marker-end="url(#au)"/>
+<text class="mid s usr" x="622.0" y="1082">SET_CLASS</text>
+<path class="usrL" d="M664,1118 H580" marker-end="url(#au)"/>
+<text class="mid s usr" x="622.0" y="1112">GET_FLOWS</text>
+<path class="usrL" d="M580,1185 H664" marker-end="url(#au)"/>
+<text class="mid s usr" x="622.0" y="1179">event, dump</text>
+<path class="usrL" d="M664,1242 H580" marker-end="url(#au)"/>
+<text class="mid s usr" x="622.0" y="1236">LOAD, SET</text>
+</svg>

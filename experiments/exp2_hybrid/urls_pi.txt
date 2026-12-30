@@ -1,0 +1,14 @@
+speed.cloudflare.com /__down?bytes=300000 192.168.50.101
+cdnjs.cloudflare.com /ajax/libs/three.js/r128/three.js 192.168.50.102
+cdn.jsdelivr.net /npm/three@0.128.0/build/three.js 192.168.50.103
+unpkg.com /three@0.128.0/build/three.js 192.168.50.104
+ajax.googleapis.com /ajax/libs/threejs/r84/three.js 192.168.50.105
+code.jquery.com /jquery-3.7.1.js 192.168.50.106
+raw.githubusercontent.com /torvalds/linux/master/MAINTAINERS 192.168.50.107
+www.python.org /ftp/python/3.12.0/Python-3.12.0.tgz 192.168.50.108
+cdn.kernel.org /pub/linux/kernel/v6.x/linux-6.6.1.tar.xz 192.168.50.109
+dl.google.com /linux/direct/google-chrome-stable_current_amd64.deb 192.168.50.110
+nodejs.org /dist/v20.10.0/node-v20.10.0.tar.gz 192.168.50.111
+cdn.tailwindcss.com /3.4.1 192.168.50.112
+fonts.gstatic.com /s/notosans/v36/o-0mIpQlx3QUlC5A4PNB6Ryti20_6n1iPHjcz6L1SoM-jCpoiyD9A99d.ttf 192.168.50.113
+static.rust-lang.org /dist/rust-1.75.0-x86_64-unknown-linux-gnu.tar.gz 192.168.50.114

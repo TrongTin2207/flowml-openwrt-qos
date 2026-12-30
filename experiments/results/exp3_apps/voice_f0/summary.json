@@ -1,0 +1,52 @@
+{
+ "name": "voice_f0",
+ "fps": 0.0,
+ "conf": 230,
+ "complete": 0,
+ "flows": 0,
+ "labelled_pct": 0.0,
+ "kernel_pct": 0.0,
+ "src": {},
+ "label_ms": [
+  null,
+  null
+ ],
+ "decide_us": [
+  null,
+  null,
+  null
+ ],
+ "user_us": [
+  null,
+  null
+ ],
+ "first_right_pct": 0.0,
+ "first_right_kernel_pct": null,
+ "first_right_user_pct": null,
+ "right_ms": [
+  null,
+  null
+ ],
+ "ever_right_pct": 0.0,
+ "by_label_first_right": {},
+ "cpu": {
+  "busy": 1.7776214225110196,
+  "usr": 0.3207582310700908,
+  "sys": 1.1009250253502474,
+  "softirq": 0.35593816609068146
+ },
+ "cpu_idle_before": 3.2747603833865813,
+ "daemon_pct": 0.4862770948748249,
+ "counters": {
+  "infer": 23,
+  "fallback_req": 5,
+  "fallback_ok": 5,
+  "fallback_timeout": 0,
+  "fallback_overflow": 0,
+  "event_drop": 0,
+  "relabel": 2,
+  "pkts_captured": 1619
+ },
+ "daemon_decision_us": 1204,
+ "daemon_rss_kb": 2944
+}

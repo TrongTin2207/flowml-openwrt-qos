@@ -1,0 +1,2 @@
+name=rtvideo_f30 fps=30 conf=230 dur=120 gen=inet bytes=24000 procs=4 app=rtvideo
+clock_server=1798102162.313036037 clock_board=1798102162 clock_pi=1798102163.321373206

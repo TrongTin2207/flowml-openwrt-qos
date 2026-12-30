@@ -1,0 +1,2 @@
+name=f30_c200 fps=30 conf=200 dur=40 gen=inet bytes=24000 procs=4
+clock_server=1798098691.691968829 clock_board=1798098691 clock_pi=1798098692.667807671

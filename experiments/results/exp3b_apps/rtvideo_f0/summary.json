@@ -1,0 +1,52 @@
+{
+ "name": "rtvideo_f0",
+ "fps": 0.0,
+ "conf": 230,
+ "complete": 0,
+ "flows": 0,
+ "labelled_pct": 0.0,
+ "kernel_pct": 0.0,
+ "src": {},
+ "label_ms": [
+  null,
+  null
+ ],
+ "decide_us": [
+  null,
+  null,
+  null
+ ],
+ "user_us": [
+  null,
+  null
+ ],
+ "first_right_pct": 0.0,
+ "first_right_kernel_pct": null,
+ "first_right_user_pct": null,
+ "right_ms": [
+  null,
+  null
+ ],
+ "ever_right_pct": 0.0,
+ "by_label_first_right": {},
+ "cpu": {
+  "busy": 1.6007481905174985,
+  "usr": 0.27650519124942396,
+  "sys": 0.9975873566645883,
+  "softirq": 0.3266556426034861
+ },
+ "cpu_idle_before": 2.797761790567546,
+ "daemon_pct": 0.059433758399256735,
+ "counters": {
+  "infer": 13,
+  "fallback_req": 3,
+  "fallback_ok": 3,
+  "fallback_timeout": 0,
+  "fallback_overflow": 0,
+  "event_drop": 0,
+  "relabel": 0,
+  "pkts_captured": 808
+ },
+ "daemon_decision_us": 877,
+ "daemon_rss_kb": 1792
+}

@@ -1,0 +1,2 @@
+name=vstream_f0 fps=0 conf=230 dur=120 gen=inet bytes=24000 procs=4 app=vstream
+clock_server=1798103873.957684846 clock_board=1798103874 clock_pi=1798103874.925343372

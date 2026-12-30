@@ -1,0 +1,2 @@
+name=p_game_f0 fps=0 conf=230 dur=75 gen=inet bytes=24000 procs=1 genprog=c app=game
+clock_server=1798106958.874347749 clock_board=1798106959 clock_pi=1798106959.840120140

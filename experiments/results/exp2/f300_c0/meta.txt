@@ -1,0 +1,2 @@
+name=f300_c0 fps=300 conf=0 dur=40
+clock_server=1797655387.238868804 clock_board=1797655387 clock_pi=1797655389.617987271

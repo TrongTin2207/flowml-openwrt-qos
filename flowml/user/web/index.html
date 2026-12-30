@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>flowml</title>
+<style>
+:root {
+  --page: #f9f9f9; --surface: #ffffff; --ink: #191919; --ink2: #666666; --grid: #e7e7e7; --axis: #c2c2c2;
+  --c1: #257de0; --c2: #f47230; --c3: #00b894; --c4: #f2a600; --c5: #ee7fac; --c6: #008a17; --c7: #6a4ce2; --c8: #ec4647;
+  --none: #c2c2c2; --seq: #257de0; --good: #0aac23; --warn: #fbb315; --crit: #dc3c3d;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page: #0b0b0b; --surface: #191919; --ink: #efefef; --ink2: #9c9c9c; --grid: #303030; --axis: #474747;
+    --c1: #338ced; --c2: #e76624; --c3: #00a888; --c4: #d28e05; --c5: #e24d8b; --c6: #0aac23; --c7: #9887ef; --c8: #eb6263;
+    --none: #474747; --seq: #338ced;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 14px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif; }
+header { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 16px; padding: 12px 16px; border-bottom: 1px solid var(--grid); background: var(--surface); }
+h1 { font-size: 17px; margin: 0; }
+h2 { font-size: 13px; font-weight: 600; margin: 0 0 10px; }
+.sub { color: var(--ink2); font-size: 12px; }
+.status { margin-left: auto; font-size: 12px; color: var(--ink2); }
+.dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--none); margin-right: 5px; }
+main { padding: 12px 16px 32px; max-width: 1500px; margin: 0 auto; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-bottom: 12px; }
+.tile, .card { background: var(--surface); border: 1px solid var(--grid); border-radius: 8px; padding: 12px; }
+.tile .k { font-size: 12px; color: var(--ink2); }
+.tile .v { font-size: 24px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.tile .n { font-size: 12px; color: var(--ink2); }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 10px; margin-bottom: 12px; }
+.bars { display: grid; grid-template-columns: max-content 1fr max-content; gap: 6px 8px; align-items: center; font-size: 12px; }
+.bars .lab { color: var(--ink); white-space: nowrap; }
+.bars .track { height: 14px; position: relative; }
+.bars .bar { height: 14px; border-radius: 0 4px 4px 0; min-width: 1px; }
+.bars .val { font-variant-numeric: tabular-nums; color: var(--ink); text-align: right; }
+.sw { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
+table { border-collapse: collapse; width: 100%; font-size: 12px; }
+th, td { text-align: left; padding: 5px 8px; border-bottom: 1px solid var(--grid); white-space: nowrap; }
+th { color: var(--ink2); font-weight: 500; position: sticky; top: 0; background: var(--surface); }
+td.r, th.r { text-align: right; font-variant-numeric: tabular-nums; }
+tbody tr:hover { background: var(--page); cursor: pointer; }
+.scroll { overflow: auto; max-height: 560px; }
+.filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; align-items: center; }
+select, input { font: inherit; font-size: 12px; padding: 4px 6px; color: var(--ink); background: var(--surface); border: 1px solid var(--axis); border-radius: 6px; }
+.meter { display: inline-block; width: 44px; height: 6px; background: var(--grid); border-radius: 3px; vertical-align: middle; margin-right: 6px; overflow: hidden; }
+.meter i { display: block; height: 6px; background: var(--seq); }
+.kv { display: grid; grid-template-columns: max-content 1fr; gap: 3px 14px; font-size: 12px; }
+.kv .k { color: var(--ink2); }
+#tip { position: fixed; pointer-events: none; background: var(--ink); color: var(--surface); padding: 5px 8px; border-radius: 6px; font-size: 12px; display: none; z-index: 5; max-width: 320px; }
+#detail { display: none; }
+.spark { display: flex; align-items: flex-end; gap: 2px; height: 54px; border-bottom: 1px solid var(--axis); margin: 6px 0 2px; }
+.spark div { flex: 1; background: var(--seq); border-radius: 4px 4px 0 0; min-height: 1px; }
+.ev { font-size: 12px; padding: 3px 0; border-bottom: 1px solid var(--grid); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ev .t { color: var(--ink2); margin-right: 6px; }
+.empty { color: var(--ink2); font-size: 12px; padding: 8px 0; }
+button { font: inherit; font-size: 12px; padding: 4px 10px; border-radius: 6px; border: 1px solid var(--axis); background: var(--surface); color: var(--ink); cursor: pointer; }
+
+.tile.cls { cursor: pointer; }
+.tile.on { border-color: var(--ink); }
+a { color: var(--ink2); }
+.idle td { color: var(--ink2); }
+footer { text-align: right; font-size: 12px; padding-top: 10px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>flowml</h1>
+  <span class="status"><span class="dot" id="dot"></span><span id="conn">connecting</span></span>
+  <label class="status" style="margin-left:auto;display:flex;align-items:center;gap:8px" data-tip="A label the model gives with less confidence than this is dropped: the flow stays in the default queue. 0 = off">Accept threshold
+    <input type="range" id="acc" min="0" max="100" step="1" value="0" style="width:180px"><b id="accv" style="min-width:3.2em">off</b></label>
+</header>
+<main>
+  <div class="tiles" id="tiles"></div>
+  <div class="card" id="detail" style="margin-bottom:12px">
+    <div style="display:flex;align-items:baseline;gap:12px"><h2 id="dtitle" style="flex:1"></h2><button id="dclose">Close</button></div>
+    <div class="grid" style="margin:0">
+      <div class="kv" id="dkv"></div>
+      <div><div class="sub">Bytes per sync window, oldest to newest: up</div><div class="spark" id="dup"></div>
+           <div class="sub">down</div><div class="spark" id="ddn"></div></div>
+    </div>
+  </div>
+  <div class="card">
+    <h2>Flows <span class="sub" id="fcount"></span></h2>
+    <div class="filters">
+      <select id="fcls"><option value="">All classes</option></select>
+      <select id="fsort"><option value="rate">Fastest now</option><option value="bytes">Most bytes</option><option value="new">Newest</option></select>
+      <input id="fq" placeholder="Address or port" size="18">
+    </div>
+    <div class="scroll"><table>
+      <thead><tr><th>Client</th><th>Remote</th><th>Proto</th><th>Class</th><th>Confidence</th><th>Priority</th>
+      <th class="r">Up now</th><th class="r">Down now</th><th class="r">Up total</th><th class="r">Down total</th></tr></thead>
+      <tbody id="flows"></tbody></table><div class="empty" id="fempty"></div></div>
+  </div>
+  <footer><a href="/debug">Debug view</a></footer>
+</main>
+<div id="tip"></div>
+<script>
+var $ = function (id) { return document.getElementById(id); };
+var classColor = {}, sel = 0, okFetch = false, hist = {}, classes = [];
+function esc(s) { return String(s).replace(/[&<>]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]; }); }
+function num(n) { return Number(n).toLocaleString('en-US'); }
+function bytes(n) { var u = ['B', 'kB', 'MB', 'GB', 'TB'], i = 0; n = Number(n); while (n >= 1000 && i < 4) { n /= 1000; i++; } return (i ? n.toFixed(n < 10 ? 2 : 1) : Math.round(n)) + ' ' + u[i]; }
+function rate(v) { return v === null ? '-' : v < 1 ? '0' : bytes(v) + '/s'; }
+function dur(us) { us = Number(us); if (!us) return '-'; return us < 1000 ? us + ' us' : us < 1e6 ? (us / 1000).toFixed(1) + ' ms' : (us / 1e6).toFixed(2) + ' s'; }
+function colorOf(name) { return classColor[name] || 'var(--none)'; }
+function get(url) { return fetch(url, { cache: 'no-store' }).then(function (r) { return r.json(); }); }
+document.addEventListener('mousemove', function (e) {
+  var t = e.target.closest ? e.target.closest('[data-tip]') : null, box = $('tip');
+  if (!t) { box.style.display = 'none'; return; }
+  box.textContent = t.getAttribute('data-tip'); box.style.display = 'block';
+  box.style.left = Math.min(e.clientX + 12, window.innerWidth - box.offsetWidth - 8) + 'px'; box.style.top = (e.clientY + 14) + 'px';
+});
+function tile(k, v, n, extra) { return '<div class="tile' + (extra || '') + '><div class="k">' + k + '</div><div class="v">' + v + '</div><div class="n">' + (n || '&nbsp;') + '</div></div>'; }
+function stats() {
+  return get('/api/stats').then(function (s) {
+    okFetch = true;
+    $('dot').style.background = s.ok ? 'var(--good)' : 'var(--crit)';
+    $('conn').textContent = s.ok ? 'live' : 'flowml_core is not loaded';
+    if (!s.ok) return;
+    classes = s.classes;
+    if (!accBusy) { $('acc').value = s.params.accept_thresh_pct; accShow(); }
+    s.classes.forEach(function (k, i) { classColor[k.name] = 'var(--c' + (i % 8 + 1) + ')'; });
+    /* the class with the default priorities (Other) is left to the debug view */
+    var dp = s.params.default_prio_up, shown = 0, cur = $('fcls').value;
+    var vis = s.classes.map(function (k, i) { return { k: k, n: s.labelled.classes[i] }; }).filter(function (x) { return x.k.prio_up !== dp; });
+    vis.forEach(function (x) { shown += x.n; });
+    $('tiles').innerHTML = tile('Flows labelled by the model', num(shown), '', '"') +
+      vis.map(function (x) {
+        var k = x.k, i = s.classes.indexOf(k);
+        return tile('<span class="sw" style="background:' + colorOf(k.name) + '"></span>' + esc(k.name), num(s.labelled.classes[i]), 'priority ' + k.prio_up,
+          ' cls' + (cur === k.name ? ' on' : '') + '" data-cls="' + esc(k.name) + '" data-tip="Show only ' + esc(k.name) + ' flows; click again for all"');
+      }).join('');
+    var sl = $('fcls');
+    if (sl.options.length !== vis.length + 1) {
+      while (sl.options.length > 1) sl.remove(1);
+      vis.forEach(function (x) { var k = x.k; var o = document.createElement('option'); o.value = k.name; o.textContent = k.name; sl.appendChild(o); });
+      sl.value = cur;
+    }
+  }).catch(function () { okFetch = false; $('dot').style.background = 'var(--crit)'; $('conn').textContent = 'no answer from flowml-mon'; });
+}
+/* bytes per second of a flow over the samples of the last 6 s; null until there are two samples */
+function sample(f, now) {
+  var h = hist[f.fid] || (hist[f.fid] = []), up = Number(f.bytes_up), dn = Number(f.bytes_down);
+  h.push({ t: now, up: up, dn: dn });
+  while (h.length > 2 && now - h[0].t > 6500) h.shift();
+  h.seen = now;
+  if (h.length < 2 || now === h[0].t) { f.rup = f.rdn = null; return; }
+  var dt = (now - h[0].t) / 1000;
+  f.rup = Math.max(0, (up - h[0].up) / dt); f.rdn = Math.max(0, (dn - h[0].dn) / dt);
+}
+function flows() {
+  var so = $('fsort').value;
+  var q = '/api/flows?nodef=1&limit=1000&sort=' + (so === 'new' ? 'new' : 'bytes') + '&cls=' + encodeURIComponent($('fcls').value) + '&q=' + encodeURIComponent($('fq').value);
+  return get(q).then(function (d) {
+    var now = Date.now(), list = d.flows;
+    list.forEach(function (f) { sample(f, now); });
+    Object.keys(hist).forEach(function (k) { if (now - hist[k].seen > 30000) delete hist[k]; });
+    if (so === 'rate') list.sort(function (a, b) { return ((b.rup || 0) + (b.rdn || 0)) - ((a.rup || 0) + (a.rdn || 0)) || (Number(b.bytes_up) + Number(b.bytes_down)) - (Number(a.bytes_up) + Number(a.bytes_down)); });
+    var active = list.filter(function (f) { return (f.rup || 0) + (f.rdn || 0) >= 1; }).length;
+    $('fcount').textContent = num(d.matched) + ', ' + num(active) + ' sending now';
+    $('flows').innerHTML = list.slice(0, 300).map(function (f) {
+      var idle = f.rup !== null && f.rup + f.rdn < 1;
+      return '<tr data-fid="' + f.fid + '"' + (idle ? ' class="idle"' : '') + '><td>' + esc(f.src) + '</td><td>' + esc(f.dst) + '</td><td>' + f.proto + '</td>' +
+        '<td><span class="sw" style="background:' + colorOf(f.cls) + '"></span>' + esc(f.cls) + '</td>' +
+        '<td><span class="meter"><i style="width:' + f.conf + '%"></i></span>' + f.conf + '%</td><td>' + f.prio_up + '</td>' +
+        '<td class="r">' + rate(f.rup) + '</td><td class="r">' + rate(f.rdn) + '</td>' +
+        '<td class="r">' + bytes(f.bytes_up) + '</td><td class="r">' + bytes(f.bytes_down) + '</td></tr>';
+    }).join('');
+    $('fempty').textContent = list.length ? (list.length > 300 ? 'First 300 shown.' : '') : 'No flow matches.';
+  }).catch(function () {});
+}
+function spark(id, vals) {
+  var max = 1; vals.forEach(function (v) { if (v > max) max = v; });
+  $(id).innerHTML = vals.map(function (v, i) { return '<div style="height:' + (100 * v / max) + '%" data-tip="window ' + (i + 1) + ': ' + bytes(v) + '"></div>'; }).join('');
+}
+function detail() {
+  if (!sel) return Promise.resolve();
+  return get('/api/flow?id=' + sel).then(function (f) {
+    if (f.error) { $('dtitle').textContent = 'Flow ' + sel + ' has ended'; return; }
+    $('detail').style.display = 'block';
+    $('dtitle').textContent = f.proto + ' ' + f.src + ' > ' + f.dst;
+    var kv = [['Class', f.cls + ' (' + f.conf + '%)'], ['Decided by', f.source], ['Kernel model result', f.k_cls + ' (' + f.k_conf + '%)'],
+      ['Priority up / down', f.prio_up + ' / ' + f.prio_down], ['State', f.state], ['Age', dur(f.age_ms * 1000)],
+      ['Bytes up / down', bytes(f.bytes_up) + ' / ' + bytes(f.bytes_down)], ['Packets up / down', num(f.pkts_up) + ' / ' + num(f.pkts_down)],
+      ['After NAT', f.nat], ['Flow id', f.fid], ['Packets captured', f.n_cap], ['Capture start to offload', dur(f.total_us)], ['Recaptures', f.n_recap]];
+    $('dkv').innerHTML = kv.map(function (r) { return '<div class="k">' + r[0] + '</div><div>' + esc(String(r[1])) + '</div>'; }).join('');
+    spark('dup', f.hist.map(function (w) { return w.bytes_up; })); spark('ddn', f.hist.map(function (w) { return w.bytes_down; }));
+  }).catch(function () {});
+}
+var accBusy = false;
+function accShow() { var v = Number($('acc').value); $('accv').textContent = v ? v + '%' : 'off'; }
+$('acc').addEventListener('input', function () { accBusy = true; accShow(); });
+$('acc').addEventListener('change', function () {
+  get('/api/set?accept_thresh_pct=' + $('acc').value).then(function (r) { if (r.ok) $('acc').value = r.accept_thresh_pct; else $('accv').textContent = 'refused'; accBusy = false; if (r.ok) accShow(); stats(); })
+    .catch(function () { accBusy = false; stats(); });
+});
+function tick() { stats().then(function () { if (okFetch) return Promise.all([flows(), detail()]); }).then(function () { setTimeout(tick, 2000); }); }
+['fcls', 'fsort'].forEach(function (id) { $(id).addEventListener('change', function () { stats(); flows(); }); });
+$('fq').addEventListener('input', flows);
+$('tiles').addEventListener('click', function (e) { var t = e.target.closest('[data-cls]'); if (!t) return; var c = t.getAttribute('data-cls'); $('fcls').value = $('fcls').value === c ? '' : c; stats(); flows(); });
+$('flows').addEventListener('click', function (e) { var tr = e.target.closest('tr'); if (tr) { sel = tr.getAttribute('data-fid'); detail(); window.scrollTo({ top: 0, behavior: 'smooth' }); } });
+$('dclose').addEventListener('click', function () { sel = 0; $('detail').style.display = 'none'; });
+tick();
+</script>
+</body>
+</html>

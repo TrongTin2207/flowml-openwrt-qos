@@ -1,0 +1,2 @@
+name=b_off mode=off dur=120 rate=20Mbit bg=12 web=2 fg=vstream warm=15 url=https://www.youtube.com/watch?v=LXb3EKWsInQ,https://www.youtube.com/watch?v=aqz-KE-bpKQ
+clock_server=1797652314.282019887 clock_board=1797652314 clock_pi=1797652315.727759359

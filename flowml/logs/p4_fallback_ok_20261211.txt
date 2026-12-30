@@ -1,0 +1,66 @@
+flows 67  policy loaded  model loaded (v2, 697021 B, n_pkts 32, 5 classes, 20 features)
+state: NEW=0 CAPTURE=0 INFER=0 WAIT_USER=0 SET_PRIO=0 OFFLOADED=67 RECAPTURE=0
+class: Background=0 Game=3 RTVideo=2 VStream=14 Voice=2 none=46
+source: none=0 kernel=11 user=10 timeout=0 default=46 kernel_low=0
+pending_user 0  recap_now 0
+counters:
+  flows_created        77
+  flows_destroyed      10
+  alloc_fail           0
+  bypass               62
+  pkts_seen            1108
+  pkts_captured        866
+  capture_done         11
+  capture_timeout      68
+  infer                29
+  infer_err            0
+  default_class        50
+  fallback_req         10
+  fallback_ok          10
+  fallback_timeout     0
+  fallback_nolistener  0
+  fallback_overflow    0
+  stale_reply          0
+  permit               79
+  setprio_timeout      23
+  drift                2
+  recapture            2
+  recap_limited        0
+  pcc_cb               108
+  pcc_cb_deny          55
+  stale_entry          0
+  gc                   4
+  model_load           1
+  event_drop           0
+latency:
+  capture    n=79       p50=1482896us p99=1482896us
+  queue      n=79       p50=6us p99=181us
+  infer      n=29       p50=45us p99=45us
+  fallback   n=10       p50=181us p99=181us
+  total      n=79       p50=1482896us p99=2965792us
+class table:
+  Background   prio_up 1:40 prio_down 1:40
+  Game         prio_up 1:10 prio_down 1:10
+  RTVideo      prio_up 1:20 prio_down 1:20
+  VStream      prio_up 1:30 prio_down 1:30
+  Voice        prio_up 1:10 prio_down 1:10
+params:
+  n_pkts                 0
+  min_pkts               8
+  capture_timeout_ms     2000
+  conf_thresh            230
+  user_timeout_ms        100
+  max_pending_user       256
+  setprio_timeout_ms     200
+  sync_period_ms         1000
+  drift_ratio_x16        48
+  drift_len              3
+  min_rate_bps           2000
+  min_recap_gap_ms       10000
+  max_recap_concurrent   64
+  default_prio_up        0
+  default_prio_down      0
+  infer_on_destroy       0
+  enable                 1
+  mon_events             1
+  bypass_ports           53

@@ -1,0 +1,2 @@
+name=vstream_f100b fps=100 conf=230 dur=180 gen=inet bytes=24000 procs=1 genprog=c app=vstream
+clock_server=1798110390.144443387 clock_board=1798110390 clock_pi=1798110391.110187568

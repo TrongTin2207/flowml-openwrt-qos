@@ -1,0 +1,61 @@
+{
+ "name": "f100_c230",
+ "fps": 100.0,
+ "conf": 230,
+ "flows": 4000,
+ "labelled_pct": 100.0,
+ "kernel_pct": 13.425,
+ "src": {
+  "user": 3298,
+  "kernel": 537,
+  "timeout": 165
+ },
+ "label_ms": [
+  325,
+  2428
+ ],
+ "decide_us": [
+  2663,
+  62714,
+  94367
+ ],
+ "user_us": [
+  2903,
+  97460
+ ],
+ "first_right_pct": 63.15,
+ "first_right_kernel_pct": 98.69646182495345,
+ "first_right_user_pct": 56.61006670709521,
+ "right_ms": [
+  516,
+  2456
+ ],
+ "ever_right_pct": 63.225,
+ "by_label_first_right": {
+  "Game": "156/286",
+  "Other": "1141/1151",
+  "RTVideo": "424/629",
+  "VStream": "176/1130",
+  "Voice": "629/804"
+ },
+ "cpu": {
+  "busy": 18.008721822983848,
+  "usr": 6.264971439100792,
+  "sys": 2.966648240280081,
+  "softirq": 8.777102143602972
+ },
+ "cpu_idle_before": 1.7656500802568218,
+ "daemon_pct": 28.11361977157868,
+ "counters": {
+  "infer": 4033,
+  "fallback_req": 3484,
+  "fallback_ok": 3319,
+  "fallback_timeout": 165,
+  "fallback_overflow": 0,
+  "event_drop": 0,
+  "relabel": 89,
+  "pkts_captured": 129847
+ },
+ "daemon_decision_us": 2362,
+ "daemon_rss_kb": 5120
+}

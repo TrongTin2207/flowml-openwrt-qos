@@ -1,0 +1,2 @@
+name=f30_c0 fps=30 conf=0 dur=40 gen=inet
+clock_server=1798096371.454688922 clock_board=1798096371 clock_pi=1798096372.416626344

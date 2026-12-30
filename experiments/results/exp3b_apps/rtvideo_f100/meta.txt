@@ -1,0 +1,2 @@
+name=rtvideo_f100 fps=100 conf=230 dur=180 gen=inet bytes=24000 procs=1 genprog=c app=rtvideo
+clock_server=1798109098.942084485 clock_board=1798109099 clock_pi=1798109099.931310990

@@ -1,0 +1,52 @@
+{
+ "name": "game_f0",
+ "fps": 0.0,
+ "conf": 230,
+ "complete": 0,
+ "flows": 0,
+ "labelled_pct": 0.0,
+ "kernel_pct": 0.0,
+ "src": {},
+ "label_ms": [
+  null,
+  null
+ ],
+ "decide_us": [
+  null,
+  null,
+  null
+ ],
+ "user_us": [
+  null,
+  null
+ ],
+ "first_right_pct": 0.0,
+ "first_right_kernel_pct": null,
+ "first_right_user_pct": null,
+ "right_ms": [
+  null,
+  null
+ ],
+ "ever_right_pct": 0.0,
+ "by_label_first_right": {},
+ "cpu": {
+  "busy": 1.6502605674580197,
+  "usr": 0.2647034494168252,
+  "sys": 1.0339978492844735,
+  "softirq": 0.351559268756721
+ },
+ "cpu_idle_before": 2.5641025641025643,
+ "daemon_pct": 0.09892284016391731,
+ "counters": {
+  "infer": 29,
+  "fallback_req": 15,
+  "fallback_ok": 15,
+  "fallback_timeout": 0,
+  "fallback_overflow": 0,
+  "event_drop": 0,
+  "relabel": 2,
+  "pkts_captured": 1849
+ },
+ "daemon_decision_us": 870,
+ "daemon_rss_kb": 1664
+}

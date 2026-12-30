@@ -1,0 +1,57 @@
+{
+ "name": "f10_c200",
+ "fps": 10.0,
+ "conf": 200,
+ "complete": 400,
+ "flows": 400,
+ "labelled_pct": 100.0,
+ "kernel_pct": 98.5,
+ "src": {
+  "kernel": 394,
+  "user": 6
+ },
+ "label_ms": [
+  144,
+  221
+ ],
+ "decide_us": [
+  82,
+  252,
+  1239
+ ],
+ "user_us": [
+  1154,
+  4597
+ ],
+ "first_right_pct": 100.0,
+ "first_right_kernel_pct": 100.0,
+ "first_right_user_pct": 100.0,
+ "right_ms": [
+  144,
+  221
+ ],
+ "ever_right_pct": 100.0,
+ "by_label_first_right": {
+  "Other": "400/400"
+ },
+ "cpu": {
+  "busy": 2.949640287769784,
+  "usr": 0.3597122302158273,
+  "sys": 1.169064748201439,
+  "softirq": 1.420863309352518
+ },
+ "cpu_idle_before": 2.0833333333333335,
+ "daemon_pct": 0.6448531148806453,
+ "counters": {
+  "infer": 400,
+  "fallback_req": 6,
+  "fallback_ok": 6,
+  "fallback_timeout": 0,
+  "fallback_overflow": 0,
+  "event_drop": 0,
+  "relabel": 0,
+  "pkts_captured": 12806
+ },
+ "daemon_decision_us": 917,
+ "daemon_rss_kb": 1920
+}

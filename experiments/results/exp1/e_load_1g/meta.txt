@@ -1,0 +1,2 @@
+name=e_load_1g mode=on dur=80 rate=1000Mbit bg=12 web=2 fg=vstream warm=15 url=https://www.youtube.com/watch?v=LXb3EKWsInQ,https://www.youtube.com/watch?v=aqz-KE-bpKQ
+clock_server=1797652891.439678024 clock_board=1797652891 clock_pi=1797652892.765115723

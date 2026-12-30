@@ -1,0 +1,59 @@
+{
+ "name": "rtvideo_f100",
+ "fps": 100.0,
+ "conf": 230,
+ "no_conn": 103,
+ "complete": 17809,
+ "flows": 17077,
+ "labelled_pct": 99.63693857234877,
+ "kernel_pct": 0.0058771672054069935,
+ "src": {
+  "user": 13389,
+  "timeout": 3625,
+  "kernel": 1
+ },
+ "label_ms": [
+  344,
+  4044
+ ],
+ "decide_us": [
+  2978,
+  62006,
+  98807
+ ],
+ "user_us": [
+  3167,
+  101514
+ ],
+ "first_right_pct": 98.15456949750221,
+ "first_right_kernel_pct": 100.0,
+ "first_right_user_pct": 99.9253118231384,
+ "right_ms": [
+  345,
+  4051
+ ],
+ "ever_right_pct": 99.57838027756631,
+ "by_label_first_right": {
+  "Other": "16701/17015"
+ },
+ "cpu": {
+  "busy": 24.60134459384376,
+  "usr": 11.936048449827759,
+  "sys": 2.7628069785531726,
+  "softirq": 9.902489165462828
+ },
+ "cpu_idle_before": 2.3961661341853033,
+ "daemon_pct": 49.09452299921832,
+ "counters": {
+  "infer": 17846,
+  "fallback_req": 17834,
+  "fallback_ok": 14003,
+  "fallback_timeout": 3831,
+  "fallback_overflow": 0,
+  "event_drop": 0,
+  "relabel": 323,
+  "pkts_captured": 573124
+ },
+ "daemon_decision_us": 2750,
+ "daemon_rss_kb": 6656
+}

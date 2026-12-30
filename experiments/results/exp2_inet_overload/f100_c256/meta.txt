@@ -1,0 +1,2 @@
+name=f100_c256 fps=100 conf=256 dur=40 gen=inet
+clock_server=1798097505.680320170 clock_board=1798097505 clock_pi=1798097506.636550053
